@@ -1,0 +1,76 @@
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-24 px-4" aria-labelledby="hero-heading">
+  <!-- Decorative gradient background -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] rounded-full opacity-20"
+         style="background: radial-gradient(ellipse at center, var(--color-accent-violet) 0%, transparent 70%)">
+    </div>
+    <div class="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full opacity-10"
+         style="background: radial-gradient(ellipse at center, var(--color-accent-blue) 0%, transparent 70%)">
+    </div>
+  </div>
+
+  <div class="relative z-10 text-center max-w-4xl mx-auto">
+    <!-- Eyebrow -->
+    <span class="inline-block mb-6 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest border border-[var(--color-accent-violet)]/40 text-[var(--color-accent-violet)]">
+      {{ config.frequency }} · {{ config.location }}
+    </span>
+
+    <!-- Event name -->
+    <h1 id="hero-heading" class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
+      <span class="gradient-text">{{ config.eventName }}</span>
+    </h1>
+
+    <!-- Claim -->
+    <p class="text-2xl sm:text-3xl font-semibold text-[var(--color-text)] mb-4">
+      {{ config.eventClaim }}
+    </p>
+
+    <!-- Subclaim -->
+    <p class="text-lg sm:text-xl text-[var(--color-muted)] max-w-2xl mx-auto mb-10">
+      {{ config.eventSubclaim }}
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+      <app-cta-button
+        [href]="config.registrationUrl"
+        label="Reservar mi lugar"
+        variant="primary"
+      />
+      <app-cta-button
+        [href]="config.speakerFormUrl"
+        label="Quiero ser speaker"
+        variant="secondary"
+      />
+    </div>
+
+    <!-- Quick details -->
+    <div class="flex flex-wrap justify-center gap-6 text-sm text-[var(--color-muted)]" role="list" aria-label="Detalles del evento">
+      <div class="flex items-center gap-2" role="listitem">
+        <svg class="w-4 h-4 text-[var(--color-accent-green)] shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span>Presencial en Córdoba</span>
+      </div>
+      <div class="flex items-center gap-2" role="listitem">
+        <svg class="w-4 h-4 text-[var(--color-accent-green)] shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>{{ config.price }}</span>
+      </div>
+      <div class="flex items-center gap-2" role="listitem">
+        <svg class="w-4 h-4 text-[var(--color-accent-violet)] shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span>Cupos limitados</span>
+      </div>
+      <div class="flex items-center gap-2" role="listitem">
+        <svg class="w-4 h-4 text-[var(--color-accent-blue)] shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span>{{ config.frequency }}</span>
+      </div>
+    </div>
+  </div>
+</section>

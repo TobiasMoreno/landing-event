@@ -1,0 +1,48 @@
+<section class="py-24 px-4" aria-labelledby="speakers-heading">
+  <div class="max-w-5xl mx-auto">
+    <app-section-header
+      headingId="speakers-heading"
+      eyebrow="Speakers"
+      title="Quiénes comparten"
+      subtitle="Profesionales con experiencia real, no gurús de LinkedIn."
+    />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (speaker of config.speakers; track speaker.name) {
+        <article class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-6 flex flex-col gap-4 transition-colors duration-200 hover:border-[var(--color-accent-violet)]/40">
+          <!-- Avatar with initials -->
+          <div
+            class="w-14 h-14 rounded-full flex items-center justify-center text-lg font-bold text-white shrink-0"
+            style="background: linear-gradient(135deg, var(--color-accent-violet), var(--color-accent-blue))"
+            aria-hidden="true"
+          >
+            {{ initials(speaker.name) }}
+          </div>
+
+          <div class="flex-1">
+            <h3 class="font-semibold text-[var(--color-text)]">{{ speaker.name }}</h3>
+            <p class="text-sm text-[var(--color-accent-violet)] mb-1">{{ speaker.role }}</p>
+            <p class="text-xs font-medium text-[var(--color-muted)] mb-3">
+              <span class="text-[var(--color-accent-blue)]">Tema:</span> {{ speaker.topic }}
+            </p>
+            <p class="text-sm text-[var(--color-muted)] leading-relaxed">{{ speaker.bio }}</p>
+          </div>
+
+          @if (speaker.linkedinUrl) {
+            <a
+              [href]="speaker.linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs text-[var(--color-muted)] hover:text-[var(--color-accent-blue)] transition-colors"
+              [attr.aria-label]="'LinkedIn de ' + speaker.name"
+            >
+              <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>
